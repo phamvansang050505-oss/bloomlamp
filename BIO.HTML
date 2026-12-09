@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom Lamp · Bật đèn, hoa nở</title>
+<meta name="description" content="Bloom Lamp - Đèn ngủ in 3D hình hoa. Mỗi vùng hoa, một ánh đèn.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,300;1,9..144,400&family=Be+Vietnam+Pro:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --coral:#FF636D;
+    --rose:#E8485A;
+    --deep-rose:#C2283E;
+    --petal-pink:#FF8694;
+    --blush:#FFD9E0;
+    --glow:#FFF773;
+    --wine:#700000;
+    --night:#2B0A10;
+    --blush-white:#FFF7F6;
+    --cream:#FFF8E1;
+
+    /* Màu vùng hoa */
+    --sadec:#E8C440;
+    --dalat:#E86A92;
+    --hanoi:#E8920A;
+    --mocchau:#D5D93A;
+    --hagiang:#E28AA8;
+
+    --font-display:"Fraunces","CDA Independence Display",Georgia,serif;
+    --font-text:"Be Vietnam Pro","CDA Independence Text",system-ui,sans-serif;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{height:100%}
+  body{
+    min-height:100%;
+    font-family:var(--font-text);
+    color:var(--cream);
+    background:var(--night);
+    display:flex;
+    justify-content:center;
+    padding:48px 20px calc(40px + env(safe-area-inset-bottom,0px));
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* Ánh đèn tỏa phía sau logo */
+  body::before{
+    content:"";
+    position:fixed;
+    top:-10%;
+    left:50%;
+    width:140vmax;
+    height:90vmax;
+    transform:translateX(-50%);
+    background:radial-gradient(ellipse at center,
+      rgba(255,99,109,.28) 0%,
+      rgba(120,25,40,.35) 28%,
+      rgba(43,10,16,0) 62%);
+    pointer-events:none;
+    animation:breathe 6s ease-in-out infinite;
+    z-index:0;
+  }
+  @keyframes breathe{
+    0%,100%{opacity:.75}
+    50%{opacity:1}
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    width:100%;
+    max-width:440px;
+    text-align:center;
+  }
+
+  /* ---------- LOGO ---------- */
+  .logo{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    margin-bottom:28px;
+  }
+  .flower{
+    width:170px;
+    height:170px;
+    filter:drop-shadow(0 0 38px rgba(255,99,109,.45));
+    animation:bloom 1.4s cubic-bezier(.2,.9,.3,1.2) both;
+  }
+  @keyframes bloom{
+    from{transform:scale(.35) rotate(-12deg);opacity:0}
+    to{transform:scale(1) rotate(0);opacity:1}
+  }
+  .core-glow{animation:glow 3.5s ease-in-out infinite}
+  @keyframes glow{
+    0%,100%{opacity:.85}
+    50%{opacity:1}
+  }
+
+  .brand{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:300;
+    font-size:3.1rem;
+    line-height:1;
+    margin-top:6px;
+    letter-spacing:-.02em;
+    background:linear-gradient(90deg,#FFC2CB,#FF8694 60%,#FFB3BE);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .tag{
+    margin-top:10px;
+    font-family:var(--font-display);
+    font-size:.95rem;
+    letter-spacing:.32em;
+    color:var(--cream);
+    opacity:.9;
+  }
+
+  /* ---------- SLOGAN ---------- */
+  .slogan{
+    margin:30px 0 8px;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:300;
+    font-size:2.1rem;
+    line-height:1.2;
+    color:var(--blush);
+  }
+  .sub{
+    font-size:.95rem;
+    line-height:1.65;
+    color:var(--cream);
+    opacity:.85;
+    margin-bottom:30px;
+  }
+
+  /* ---------- LINKS ---------- */
+  .links{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    list-style:none;
+  }
+  .link{
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:15px 20px;
+    border-radius:18px;
+    text-decoration:none;
+    color:var(--cream);
+    background:rgba(255,217,224,.06);
+    border:1px solid rgba(255,217,224,.16);
+    backdrop-filter:blur(6px);
+    transition:transform .25s ease, background .25s ease, border-color .25s ease, box-shadow .25s ease;
+    opacity:0;
+    transform:translateY(14px);
+    animation:rise .7s ease forwards;
+  }
+  .links li:nth-child(1) .link{animation-delay:.35s}
+  .links li:nth-child(2) .link{animation-delay:.48s}
+  .links li:nth-child(3) .link{animation-delay:.61s}
+  .links li:nth-child(4) .link{animation-delay:.74s}
+  @keyframes rise{to{opacity:1;transform:translateY(0)}}
+
+  .link:hover,.link:focus-visible{
+    transform:translateY(-3px);
+    background:rgba(255,217,224,.12);
+    border-color:var(--accent,var(--petal-pink));
+    box-shadow:0 8px 28px -8px var(--accent,var(--coral));
+    outline:none;
+  }
+  .link:active{transform:translateY(0) scale(.99)}
+
+  .icon{
+    flex:0 0 46px;
+    height:46px;
+    border-radius:14px;
+    display:grid;
+    place-items:center;
+    background:var(--accent,var(--coral));
+    color:var(--night);
+  }
+  .icon svg{width:24px;height:24px;fill:currentColor}
+
+  .text{flex:1;text-align:left}
+  .text strong{
+    display:block;
+    font-family:var(--font-display);
+    font-style:italic;
+    font-weight:400;
+    font-size:1.3rem;
+    line-height:1.2;
+  }
+  .text span{
+    font-size:.8rem;
+    opacity:.75;
+  }
+  .arrow{
+    width:18px;height:18px;
+    stroke:currentColor;fill:none;stroke-width:2;
+    stroke-linecap:round;stroke-linejoin:round;
+    opacity:.55;
+    transition:transform .25s ease, opacity .25s ease;
+  }
+  .link:hover .arrow{transform:translateX(4px);opacity:1}
+
+  /* Màu từng nền tảng (mượn từ màu vùng hoa trong brand kit) */
+  .shopee{--accent:var(--hanoi)}
+  .tiktok{--accent:var(--petal-pink)}
+  .facebook{--accent:var(--mocchau)}
+  .instagram{--accent:var(--dalat)}
+
+  /* ---------- NĂM VÙNG HOA ---------- */
+  .regions{
+    margin-top:34px;
+    display:flex;
+    justify-content:center;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .chip{
+    font-size:.68rem;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:7px 13px;
+    border-radius:999px;
+    color:var(--night);
+    background:var(--c);
+  }
+
+  footer{
+    margin-top:34px;
+    font-size:.78rem;
+    opacity:.55;
+    letter-spacing:.04em;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .link{opacity:1;transform:none}
+  }
+  @media (max-width:380px){
+    .brand{font-size:2.6rem}
+    .slogan{font-size:1.8rem}
+  }
+</style>
+</head>
+
+<body>
+<main class="wrap">
+
+  <!-- LOGO -->
+  <header class="logo">
+    <!-- Bông hoa năm cánh vẽ bằng SVG (dựa theo logo gốc).
+         Muốn dùng ảnh logo thật: thay toàn bộ <svg>...</svg> bằng
+         <img class="flower" src="LOGO.jpeg" alt="Bloom Lamp">  -->
+    <svg class="flower" viewBox="0 0 200 200" role="img" aria-label="Logo Bloom Lamp">
+      <defs>
+        <radialGradient id="petal" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"  stop-color="#FF636D"/>
+          <stop offset="45%" stop-color="#FF7C88"/>
+          <stop offset="100%" stop-color="#FFD9E0"/>
+        </radialGradient>
+        <radialGradient id="core" cx="50%" cy="50%" r="50%">
+          <stop offset="0%"  stop-color="#FFF773"/>
+          <stop offset="55%" stop-color="#FFF773"/>
+          <stop offset="100%" stop-color="#FFFDF0"/>
+        </radialGradient>
+        <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="2.2"/>
+        </filter>
+      </defs>
+      <g filter="url(#soft)">
+        <g fill="url(#petal)">
+          <ellipse cx="100" cy="46"  rx="30" ry="42"/>
+          <ellipse cx="100" cy="46"  rx="30" ry="42" transform="rotate(72 100 100)"/>
+          <ellipse cx="100" cy="46"  rx="30" ry="42" transform="rotate(144 100 100)"/>
+          <ellipse cx="100" cy="46"  rx="30" ry="42" transform="rotate(216 100 100)"/>
+          <ellipse cx="100" cy="46"  rx="30" ry="42" transform="rotate(288 100 100)"/>
+        </g>
+      </g>
+      <circle cx="100" cy="100" r="27" fill="#FFFDF5" filter="url(#soft)"/>
+      <circle class="core-glow" cx="100" cy="100" r="15" fill="url(#core)"/>
+    </svg>
+
+    <h1 class="brand">Bloom Lamp</h1>
+    <p class="tag">bloom your night</p>
+  </header>
+
+  <!-- SLOGAN -->
+  <h2 class="slogan">Bật đèn, hoa nở.<br>Mỗi vùng hoa, một ánh đèn.</h2>
+  <p class="sub">Đèn ngủ in 3D hình hoa. Ánh sáng ấm, dịu mắt,<br>đặt đầu giường hoặc bàn làm việc.</p>
+
+  <!-- LINKS -->
+  <ul class="links">
+    <li>
+      <a class="link shopee" href="https://shopee.vn/bloomlamp" target="_blank" rel="noopener noreferrer">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M7 7V6a5 5 0 0 1 10 0v1h2.2c.6 0 1.1.5 1.1 1.1l-.8 11.3A2.5 2.5 0 0 1 17 21.7H7a2.5 2.5 0 0 1-2.5-2.3L3.7 8.1C3.7 7.5 4.2 7 4.8 7H7Zm2 0h6V6a3 3 0 0 0-6 0v1Zm3 4.2c-1.4 0-2.4.7-2.4 1.8 0 2.2 3.6 1.4 3.6 2.7 0 .5-.5.8-1.2.8-.7 0-1.3-.3-1.6-.8l-.9.7c.5.8 1.5 1.2 2.5 1.2 1.5 0 2.5-.8 2.5-1.9 0-2.2-3.6-1.5-3.6-2.6 0-.4.4-.7 1.1-.7.5 0 1 .2 1.3.6l.8-.7c-.5-.7-1.3-1.1-2.1-1.1Z"/></svg>
+        </span>
+        <span class="text"><strong>Shopee</strong><span>Đặt trước đèn tại cửa hàng</span></span>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="link tiktok" href="https://www.tiktok.com/@bloomyournight" target="_blank" rel="noopener noreferrer">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M16.6 3c.3 2.4 1.7 3.9 4 4.1v3.1c-1.4.1-2.7-.3-4-1.1v6.1c0 3.9-3.2 6.2-6.4 5.6-2.6-.5-4.5-2.9-4.2-5.7.3-3 3-5 5.9-4.5v3.3c-1.5-.5-3 .4-3 2 0 1.4 1.2 2.4 2.5 2.1 1-.2 1.7-1 1.7-2.1V3h3.5Z"/></svg>
+        </span>
+        <span class="text"><strong>TikTok</strong><span>Hậu trường in 3D, bật đèn hoa nở</span></span>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="link facebook" href="https://www.facebook.com/bloomlamp" target="_blank" rel="noopener noreferrer">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.8c0-.9.4-1.7 1.8-1.7h1.5V3.3c-.3 0-1.3-.2-2.4-.2-2.4 0-4 1.5-4 4.1v2.6H7.7V13h2.7v8h3.1Z"/></svg>
+        </span>
+        <span class="text"><strong>Fanpage</strong><span>Tin tức và mẫu đèn mới</span></span>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </li>
+    <li>
+      <a class="link instagram" href="https://www.instagram.com/bloomyournight" target="_blank" rel="noopener noreferrer">
+        <span class="icon">
+          <svg viewBox="0 0 24 24"><path d="M7.5 3h9A4.5 4.5 0 0 1 21 7.5v9a4.5 4.5 0 0 1-4.5 4.5h-9A4.5 4.5 0 0 1 3 16.5v-9A4.5 4.5 0 0 1 7.5 3Zm0 1.8A2.7 2.7 0 0 0 4.8 7.5v9a2.7 2.7 0 0 0 2.7 2.7h9a2.7 2.7 0 0 0 2.7-2.7v-9a2.7 2.7 0 0 0-2.7-2.7h-9ZM12 7.6a4.4 4.4 0 1 1 0 8.8 4.4 4.4 0 0 1 0-8.8Zm0 1.8a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2Zm5-2.6a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z"/></svg>
+        </span>
+        <span class="text"><strong>Instagram</strong><span>Góc phòng, ánh đèn mỗi tối</span></span>
+        <svg class="arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </li>
+  </ul>
+
+  <footer>© Bloom Lamp · bloom your night</footer>
+</main>
+</body>
+</html>
